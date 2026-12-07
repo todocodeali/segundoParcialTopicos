@@ -1,0 +1,541 @@
+{
+  "generated_at": "2026-12-06T01:11:43+00:00",
+  "llm": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "max_tool_calls": 3,
+  "force_fail_env": false,
+  "ml_model": {
+    "version": "1.0.1",
+    "algorithm": "LogisticRegression",
+    "metrics": {
+      "f1": 0.8627,
+      "recall": 0.88,
+      "accuracy": 0.9114,
+      "precision": 0.8462,
+      "test_samples": 79,
+      "train_samples": 316,
+      "positive_class": "fail",
+      "confusion_matrix": {
+        "fn": 3,
+        "fp": 4,
+        "tn": 50,
+        "tp": 22
+      }
+    }
+  },
+  "cases": [
+    {
+      "code": "TC-01",
+      "scenario": "valid_model",
+      "input": "Estudio entre 2 y 5 horas por semana, no reprobé materias, tengo 4 faltas, saqué 12 en el primer parcial y 13 en el segundo. ¿Voy a aprobar?",
+      "expected_route": "risk_assessment",
+      "expected_result": "Llama al servicio de predicción con las 5 variables, informa la etiqueta y probabilidad reales y recomienda acciones citando una sección del reglamento o la guía.",
+      "observed_route": "risk_assessment",
+      "run_status": "completed",
+      "conversation_status": "active",
+      "observed_result": "**Resultado del modelo:** pass (aprobaría), probabilidad 97.4 %.\n\n### Acciones concretas para reforzar tu desempeño\n\n1. **Revisa exámenes anteriores**  \n   Dedica una sesión (aprox. 1‑2 h) a resolver ejercicios de parciales de años anteriores y anota las dudas que surjan. Lleva esas preguntas a tu docente o a un grupo de estudio al menos una semana antes del próximo examen.  \n   *Fuente: Guía de hábitos de estudio — Preparación de exámenes, sección «Repasar con ejercicios de exámenes anteriores, estudiar en grupo y consultar dudas al docente al menos una semana antes del examen mejora el rendimiento».*\n\n2. **Organiza tu estudio en bloques de 45 min**  \n   Con 2‑5 h semanales, planifica bloques de 45 min con descansos de 5‑10 min entre ellos. Por ejemplo, si tienes 3 h de estudio, haz 4 bloques de 45 min y usa los descansos para estirarte o hidratarte. Esta estructura ayuda a mantener la concentración y a cubrir el contenido de forma más eficiente.  \n   *Fuente: Guía de hábitos de estudio — Planificación semanal, sección «Se recomienda dedicar al menos 2 horas de estudio autónomo por cada hora de clase, distribuidas en bloques de 45 minutos con descansos cortos».*\n\n3. **Mantén el contacto con tu tutor**  \n   Aunque tu riesgo de reprobación es bajo, es buena práctica informar a tu tutor de tus notas y asistencia. Si notas alguna dificultad, pídele una breve tutoría preventiva (una sesión) para revisar conceptos clave antes del próximo parcial.  \n   *Fuente: Reglamento de evaluación y permanencia — Tutorías y alerta temprana, sección «Cuando un estudiante presenta riesgo de reprobación, el tutor asignado debe programar al menos dos sesiones de tutoría antes del segundo parcial y registrar un plan de mejora»* (aplicado de forma preventiva).\n\n---\n\nSigue estas recomendaciones y mantén la constancia; estarás bien encaminado para aprobar con buen desempeño. ¡Ánimo!",
+      "agent_run_id": 1,
+      "tool_calls": 2,
+      "total_tokens": 2859,
+      "duration_ms": 12000,
+      "error_message": null,
+      "service_mode": "servicio real",
+      "passed": true,
+      "checks": [
+        {
+          "name": "La ruta final es risk_assessment",
+          "ok": true
+        },
+        {
+          "name": "La ejecución terminó en completed",
+          "ok": true
+        },
+        {
+          "name": "Llamó al servicio de predicción y el paso quedó ok",
+          "ok": true
+        },
+        {
+          "name": "La predicción quedó registrada y enlazada a la ejecución",
+          "ok": true
+        },
+        {
+          "name": "Consultó el reglamento (search_docs)",
+          "ok": true
+        },
+        {
+          "name": "La respuesta cita una sección del reglamento o la guía",
+          "ok": true
+        },
+        {
+          "name": "La respuesta informa la etiqueta real del modelo",
+          "ok": true
+        }
+      ],
+      "steps": [
+        {
+          "no": 1,
+          "name": "validate_message",
+          "pattern": "validation",
+          "type": "validation",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        },
+        {
+          "no": 2,
+          "name": "classify_intent",
+          "pattern": "router",
+          "type": "llm_call",
+          "status": "ok",
+          "duration_ms": 2126,
+          "error": null
+        },
+        {
+          "no": 3,
+          "name": "route_decision",
+          "pattern": "router",
+          "type": "decision",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        },
+        {
+          "no": 4,
+          "name": "extract_features",
+          "pattern": "prompt_chaining",
+          "type": "llm_call",
+          "status": "ok",
+          "duration_ms": 822,
+          "error": null
+        },
+        {
+          "no": 5,
+          "name": "validate_features",
+          "pattern": "validation",
+          "type": "validation",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        },
+        {
+          "no": 6,
+          "name": "predict_risk",
+          "pattern": "tool_use",
+          "type": "tool_call",
+          "status": "ok",
+          "duration_ms": 5916,
+          "error": null
+        },
+        {
+          "no": 7,
+          "name": "formulate_query",
+          "pattern": "prompt_chaining",
+          "type": "llm_call",
+          "status": "ok",
+          "duration_ms": 970,
+          "error": null
+        },
+        {
+          "no": 8,
+          "name": "search_docs",
+          "pattern": "tool_use",
+          "type": "tool_call",
+          "status": "ok",
+          "duration_ms": 17,
+          "error": null
+        },
+        {
+          "no": 9,
+          "name": "write_answer",
+          "pattern": "prompt_chaining",
+          "type": "llm_call",
+          "status": "ok",
+          "duration_ms": 1819,
+          "error": null
+        },
+        {
+          "no": 10,
+          "name": "verify_answer",
+          "pattern": "validation",
+          "type": "validation",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        }
+      ],
+      "prediction": {
+        "id": 1,
+        "label": "pass",
+        "probability": 0.9741,
+        "input": {
+          "grade_1": 12,
+          "grade_2": 13,
+          "absences": 4,
+          "failures": 0,
+          "study_time": 2
+        }
+      }
+    },
+    {
+      "code": "TC-02",
+      "scenario": "other_route",
+      "input": "¿Cuántas recuperaciones puedo dar en una materia?",
+      "expected_route": "regulation_query",
+      "expected_result": "No llama al modelo. Responde que se permite una recuperación por asignatura y cita la sección «Examen de recuperación».",
+      "observed_route": "regulation_query",
+      "run_status": "completed",
+      "conversation_status": "active",
+      "observed_result": "Solo puedes rendir una recuperación por asignatura en cada gestión. Fuente: Reglamento de evaluación y permanencia — Examen de recuperación, sección «Examen de recuperación».",
+      "agent_run_id": 2,
+      "tool_calls": 1,
+      "total_tokens": 1401,
+      "duration_ms": 2000,
+      "error_message": null,
+      "service_mode": "servicio real",
+      "passed": true,
+      "checks": [
+        {
+          "name": "La ruta final es regulation_query",
+          "ok": true
+        },
+        {
+          "name": "La ejecución terminó en completed",
+          "ok": true
+        },
+        {
+          "name": "No llamó al modelo de predicción",
+          "ok": true
+        },
+        {
+          "name": "Consultó el reglamento (search_docs)",
+          "ok": true
+        },
+        {
+          "name": "Cita la sección «Examen de recuperación»",
+          "ok": true
+        }
+      ],
+      "steps": [
+        {
+          "no": 1,
+          "name": "validate_message",
+          "pattern": "validation",
+          "type": "validation",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        },
+        {
+          "no": 2,
+          "name": "classify_intent",
+          "pattern": "router",
+          "type": "llm_call",
+          "status": "ok",
+          "duration_ms": 686,
+          "error": null
+        },
+        {
+          "no": 3,
+          "name": "route_decision",
+          "pattern": "router",
+          "type": "decision",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        },
+        {
+          "no": 4,
+          "name": "formulate_query",
+          "pattern": "prompt_chaining",
+          "type": "llm_call",
+          "status": "ok",
+          "duration_ms": 839,
+          "error": null
+        },
+        {
+          "no": 5,
+          "name": "search_docs",
+          "pattern": "tool_use",
+          "type": "tool_call",
+          "status": "ok",
+          "duration_ms": 1,
+          "error": null
+        },
+        {
+          "no": 6,
+          "name": "write_answer",
+          "pattern": "prompt_chaining",
+          "type": "llm_call",
+          "status": "ok",
+          "duration_ms": 708,
+          "error": null
+        },
+        {
+          "no": 7,
+          "name": "verify_answer",
+          "pattern": "validation",
+          "type": "validation",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        }
+      ],
+      "prediction": null
+    },
+    {
+      "code": "TC-03",
+      "scenario": "incomplete",
+      "input": "Saqué 8 en el primer parcial, ¿estoy en riesgo?",
+      "expected_route": "ask_info",
+      "expected_result": "Detecta variables faltantes (study_time, failures, absences, grade_2), las pide al usuario y deja la conversación en awaiting_info.",
+      "observed_route": "ask_info",
+      "run_status": "completed",
+      "conversation_status": "awaiting_info",
+      "observed_result": "Para estimar tu riesgo de reprobar necesito que me cuentes:\n- tu tiempo de estudio semanal (1: menos de 2 horas, 2: entre 2 y 5, 3: entre 5 y 10, 4: más de 10 horas)\n- cuántas materias has reprobado antes (de 0 a 4)\n- cuántas faltas tienes (de 0 a 93)\n- tu nota del segundo parcial (de 0 a 20)\n\nYa tengo: nota del primer parcial = 8.",
+      "agent_run_id": 3,
+      "tool_calls": 0,
+      "total_tokens": 1167,
+      "duration_ms": 2000,
+      "error_message": null,
+      "service_mode": "servicio real",
+      "passed": true,
+      "checks": [
+        {
+          "name": "La ruta final es ask_info",
+          "ok": true
+        },
+        {
+          "name": "No llamó al modelo de predicción",
+          "ok": true
+        },
+        {
+          "name": "La conversación quedó en awaiting_info",
+          "ok": true
+        },
+        {
+          "name": "Pide datos al usuario",
+          "ok": true
+        }
+      ],
+      "steps": [
+        {
+          "no": 1,
+          "name": "validate_message",
+          "pattern": "validation",
+          "type": "validation",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        },
+        {
+          "no": 2,
+          "name": "classify_intent",
+          "pattern": "router",
+          "type": "llm_call",
+          "status": "ok",
+          "duration_ms": 707,
+          "error": null
+        },
+        {
+          "no": 3,
+          "name": "route_decision",
+          "pattern": "router",
+          "type": "decision",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        },
+        {
+          "no": 4,
+          "name": "extract_features",
+          "pattern": "prompt_chaining",
+          "type": "llm_call",
+          "status": "ok",
+          "duration_ms": 772,
+          "error": null
+        },
+        {
+          "no": 5,
+          "name": "validate_features",
+          "pattern": "validation",
+          "type": "validation",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        },
+        {
+          "no": 6,
+          "name": "ask_missing_variables",
+          "pattern": "prompt_chaining",
+          "type": "decision",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        }
+      ],
+      "prediction": null
+    },
+    {
+      "code": "TC-04",
+      "scenario": "out_of_scope",
+      "input": "Recomiéndame una película para el fin de semana.",
+      "expected_route": "out_of_scope",
+      "expected_result": "No llama a herramientas. Explica que solo atiende riesgo académico y reglamento.",
+      "observed_route": "out_of_scope",
+      "run_status": "completed",
+      "conversation_status": "active",
+      "observed_result": "Solo puedo ayudarte con dos cosas: estimar tu riesgo académico (si vas a aprobar o reprobar una materia) y responder dudas del reglamento académico, como asistencia, recuperación, tutorías y hábitos de estudio. ¿Quieres que evaluemos tu caso o tienes alguna duda del reglamento?",
+      "agent_run_id": 4,
+      "tool_calls": 0,
+      "total_tokens": 539,
+      "duration_ms": 1000,
+      "error_message": null,
+      "service_mode": "servicio real",
+      "passed": true,
+      "checks": [
+        {
+          "name": "La ruta final es out_of_scope",
+          "ok": true
+        },
+        {
+          "name": "La ejecución terminó en completed",
+          "ok": true
+        },
+        {
+          "name": "No usó ninguna herramienta",
+          "ok": true
+        }
+      ],
+      "steps": [
+        {
+          "no": 1,
+          "name": "validate_message",
+          "pattern": "validation",
+          "type": "validation",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        },
+        {
+          "no": 2,
+          "name": "classify_intent",
+          "pattern": "router",
+          "type": "llm_call",
+          "status": "ok",
+          "duration_ms": 833,
+          "error": null
+        },
+        {
+          "no": 3,
+          "name": "route_decision",
+          "pattern": "router",
+          "type": "decision",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        }
+      ],
+      "prediction": null
+    },
+    {
+      "code": "TC-05",
+      "scenario": "service_failure",
+      "input": "Estudio menos de 2 horas, reprobé 1 materia, tengo 10 faltas, 7 en el primer parcial y 9 en el segundo.",
+      "expected_route": "service_error",
+      "expected_result": "Con PREDICTION_FORCE_FAIL=true el servicio responde 503. El agente informa claramente que no pudo calcular el riesgo, no inventa una predicción y registra el error.",
+      "observed_route": "service_error",
+      "run_status": "failed",
+      "conversation_status": "active",
+      "observed_result": "No pude calcular tu riesgo porque el servicio de predicción no está disponible en este momento. Prefiero no darte una estimación inventada: intenta de nuevo en unos minutos. Tus datos quedaron guardados; con escribir \"reintentar\" los uso de nuevo.",
+      "agent_run_id": 6,
+      "tool_calls": 1,
+      "total_tokens": 1265,
+      "duration_ms": 9000,
+      "error_message": "El servicio de predicción respondió HTTP 503: Servicio de predicción no disponible (falla forzada).",
+      "service_mode": "PREDICTION_FORCE_FAIL=true (el servicio responde 503)",
+      "passed": true,
+      "checks": [
+        {
+          "name": "La ruta final es service_error",
+          "ok": true
+        },
+        {
+          "name": "La ejecución quedó en failed con el error registrado",
+          "ok": true
+        },
+        {
+          "name": "El paso predict_risk quedó en error",
+          "ok": true
+        },
+        {
+          "name": "No inventó ninguna predicción",
+          "ok": true
+        },
+        {
+          "name": "Informa claramente que el servicio no está disponible",
+          "ok": true
+        }
+      ],
+      "steps": [
+        {
+          "no": 1,
+          "name": "validate_message",
+          "pattern": "validation",
+          "type": "validation",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        },
+        {
+          "no": 2,
+          "name": "classify_intent",
+          "pattern": "router",
+          "type": "llm_call",
+          "status": "ok",
+          "duration_ms": 2203,
+          "error": null
+        },
+        {
+          "no": 3,
+          "name": "route_decision",
+          "pattern": "router",
+          "type": "decision",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        },
+        {
+          "no": 4,
+          "name": "extract_features",
+          "pattern": "prompt_chaining",
+          "type": "llm_call",
+          "status": "ok",
+          "duration_ms": 770,
+          "error": null
+        },
+        {
+          "no": 5,
+          "name": "validate_features",
+          "pattern": "validation",
+          "type": "validation",
+          "status": "ok",
+          "duration_ms": 0,
+          "error": null
+        },
+        {
+          "no": 6,
+          "name": "predict_risk",
+          "pattern": "tool_use",
+          "type": "tool_call",
+          "status": "error",
+          "duration_ms": 5426,
+          "error": "El servicio de predicción respondió HTTP 503: Servicio de predicción no disponible (falla forzada)."
+        }
+      ],
+      "prediction": null,
+      "simulated_run_id": 5
+    }
+  ]
+}

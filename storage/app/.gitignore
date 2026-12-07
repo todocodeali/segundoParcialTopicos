@@ -1,0 +1,6 @@
+*
+!.gitignore
+!private/
+!public/
+!docs/
+!docs/**

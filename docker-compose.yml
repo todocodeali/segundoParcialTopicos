@@ -1,0 +1,44 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    container_name: riesgo_app
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: riesgo_academico
+      DB_USERNAME: riesgo
+      DB_PASSWORD: riesgo
+      # El agente llama a /api/v1/predict en este mismo servidor: hacen falta varios workers
+      PHP_CLI_SERVER_WORKERS: 4
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: riesgo_db
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: riesgo_academico
+      POSTGRES_USER: riesgo
+      POSTGRES_PASSWORD: riesgo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U riesgo -d riesgo_academico"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

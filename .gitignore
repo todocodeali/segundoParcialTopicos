@@ -1,0 +1,73 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# Archivos temporales de Word
+~$*
+
+# Secretos y credenciales (nunca se suben)
+.env.*
+!.env.example
+*credencial*
+*.pem
+*.key
+
+# Modelos entrenados y artefactos locales (cada quien corre `ml:train`)
+/storage/app/models/*
+!/storage/app/models/.gitkeep
+/storage/framework/testing
+/storage/debugbar
+
+# Dependencias, caches y compilados
+/vendor
+/node_modules
+/bootstrap/cache/*.php
+.phpunit.result.cache
+.php-cs-fixer.cache
+.phpunit.cache
+
+# Herramientas del editor y de agentes de IA (configuración personal)
+/.claude/
+/.vscode
+/.idea
+/.cursor/
+/.codex
+*.swp
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# Carpeta de diseño inicial (copia; los vigentes están en docs/ y database/sql/)
+/Base/
+
+# Temporales de Word y de trabajo
+~$*
+*.tmp
+*.bak
